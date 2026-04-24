@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suika Game 🍉</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Seitenleiste mit Informationen -->
+      <div id="sidebar">
+        <div id="score-box">
+          <div class="label">PUNKTE</div>
+          <div id="score">0</div>
+        </div>
+
+        <div id="next-box">
+          <div class="label">NÄCHSTE</div>
+          <canvas id="next-canvas" width="100" height="100"></canvas>
+        </div>
+
+        <div id="fruit-list">
+          <div class="label">FRÜCHTE</div>
+          <div id="fruit-legend"></div>
+        </div>
+      </div>
+
+      <!-- Hauptspielbereich -->
+      <div id="game-wrapper">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Game-Over-Overlay -->
+        <div id="gameover-overlay" class="hidden">
+          <div id="gameover-box">
+            <h2>🍉 GAME OVER</h2>
+            <p>Dein Ergebnis:</p>
+            <div id="final-score">0</div>
+            <button id="restart-btn">Nochmal spielen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

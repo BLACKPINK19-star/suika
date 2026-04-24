@@ -1,0 +1,217 @@
+/* =============================================
+   GLOBALES RESET & GRUNDSTIL
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1a1a2e;
+  color: #eee;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  user-select: none;
+}
+
+/* =============================================
+   HAUPT-LAYOUT
+   ============================================= */
+#app {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* =============================================
+   SEITENLEISTE
+   ============================================= */
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 130px;
+}
+
+#right-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 150px;
+}
+
+#score-box,
+#highscore-box,
+#next-box,
+#fruit-list,
+#scoreboard {
+  background: #16213e;
+  border: 2px solid #0f3460;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a0a0c0;
+  margin-bottom: 8px;
+}
+
+#score,
+#last-score {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #e94560;
+}
+
+#next-canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Fruchtliste in der Seitenleiste */
+#fruit-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   SCOREBOARD / BESTENLISTE
+   ============================================= */
+#scoreboard {
+  text-align: left;
+}
+
+#highscore-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#highscore-list li.sb-entry {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #eee;
+  padding: 2px 4px;
+  border-radius: 6px;
+  counter-increment: sb-counter;
+}
+
+#highscore-list li.sb-entry::before {
+  content: counter(sb-counter) ".";
+  min-width: 20px;
+  color: #a0a0c0;
+  font-size: 11px;
+  margin-right: 6px;
+}
+
+#highscore-list {
+  counter-reset: sb-counter;
+}
+
+#highscore-list li.sb-first {
+  color: #e94560;
+}
+
+/* =============================================
+   SPIELBEREICH
+   ============================================= */
+#game-wrapper {
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  cursor: none; /* Eigener Ghost-Cursor via Canvas */
+}
+
+/* =============================================
+   GAME-OVER OVERLAY
+   ============================================= */
+#gameover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 26, 0.85);
+  border-radius: 0 0 12px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+}
+
+#gameover-overlay.hidden {
+  display: none;
+}
+
+#gameover-box {
+  background: #16213e;
+  border: 2px solid #e94560;
+  border-radius: 16px;
+  padding: 36px 48px;
+  text-align: center;
+}
+
+#gameover-box h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  color: #e94560;
+}
+
+#gameover-box p {
+  color: #a0a0c0;
+  margin-bottom: 6px;
+}
+
+#final-score {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+#restart-btn {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#restart-btn:hover {
+  background: #c73652;
+}
